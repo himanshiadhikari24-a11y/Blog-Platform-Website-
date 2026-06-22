@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Blog Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✍️</span>
+                <span class="logo-text">Community Blog</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Explore</a>
+                <a href="#">Settings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-container">
+        
+        <aside class="form-section">
+            <div class="section-header">
+                <h2>Create a New Post</h2>
+                <p class="subtitle">Share your insights with the world</p>
+            </div>
+            <form id="postForm" class="blog-form">
+                <div class="form-group">
+                    <label for="titleInput">Post Title</label>
+                    <input type="text" id="titleInput" placeholder="Enter a catchy title..." required>
+                </div>
+                <div class="form-group">
+                    <label for="contentInput">Content</label>
+                    <textarea id="contentInput" placeholder="What's on your mind today?" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    Publish Post 
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        </aside>
+
+        <section class="posts-section">
+            <div class="section-header">
+                <h2>Recent Feed</h2>
+                <p class="subtitle">Stay updated with fresh developer stories</p>
+            </div>
+            <div id="postsContainer" class="feed-container">
+                <div class="loading-state">Fetching matching articles...</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Post</h2>
+                <p class="subtitle">Modify details seamlessly</p>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editPostId">
+                <div class="form-group">
+                    <label for="editTitleInput">Post Title</label>
+                    <input type="text" id="editTitleInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="editContentInput">Content</label>
+                    <textarea id="editContentInput" rows="6" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
